@@ -247,15 +247,41 @@ class Fs {
 	}
 
 	/**
+	 * A filesystem-root ABSPATH ("//" on chrooted hosts) normalises to an empty prefix, and paths built from it may
+	 * start with either "/" or "//", so all slashes after the prefix are stripped.
 	 * @param $path
 	 * @return string
 	 */
 	public function getPathRelativeToAbsPath( $path ) :string {
 		return preg_replace(
-			sprintf( '#^%s#i', preg_quote( wp_normalize_path( ABSPATH ), '#' ) ),
+			sprintf( '#^%s/+#i', preg_quote( \rtrim( wp_normalize_path( ABSPATH ), '/' ), '#' ) ),
 			'',
 			wp_normalize_path( $path )
 		);
+	}
+
+	/**
+	 * One file has two spellings when ABSPATH is the filesystem root ("//" on chrooted hosts): path_join() gives
+	 * "/file.php", while directory iterators and constants built from ABSPATH give "//file.php". Paths that are compared
+	 * as strings need one spelling, which is a single leading slash. On any other install this is the normalized path,
+	 * so a "//" network share keeps its prefix.
+	 */
+	public function getCanonicalPath( string $path ) :string {
+		$path = wp_normalize_path( $path );
+		return \trim( wp_normalize_path( ABSPATH ), '/' ) === '' && \strpos( $path, '/' ) === 0
+			? '/'.\ltrim( $path, '/' )
+			: $path;
+	}
+
+	/**
+	 * @return string|null - the path below the directory, or null if the path isn't inside it
+	 */
+	public function getPathRelativeToDir( string $path, string $dir ) :?string {
+		$path = $this->getCanonicalPath( $path );
+		$dir = \rtrim( $this->getCanonicalPath( $dir ), '/' ).'/';
+		return \strpos( $path, $dir ) === 0 && \strlen( $path ) > \strlen( $dir )
+			? \substr( $path, \strlen( $dir ) )
+			: null;
 	}
 
 	public function getModifiedTime( string $path ) :int {

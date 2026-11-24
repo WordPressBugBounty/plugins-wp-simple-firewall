@@ -172,9 +172,9 @@
     ),
     'symfony/config' => 
     array (
-      'pretty_version' => 'v5.4.46',
-      'version' => '5.4.46.0',
-      'reference' => '977c88a02d7d3f16904a81907531b19666a08e78',
+      'pretty_version' => 'v5.4.56',
+      'version' => '5.4.56.0',
+      'reference' => '94bc7e95a6c8b8729c4379343e749b261bf91b36',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/config',
       'aliases' => 
@@ -184,9 +184,9 @@
     ),
     'symfony/filesystem' => 
     array (
-      'pretty_version' => 'v5.4.54',
-      'version' => '5.4.54.0',
-      'reference' => 'c4a6cc5733386414f6d17d744ee5ad8b445e349d',
+      'pretty_version' => 'v5.4.56',
+      'version' => '5.4.56.0',
+      'reference' => '97768a0b5c3495c2a2469dfc1f3db00e006fc5d5',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/filesystem',
       'aliases' => 

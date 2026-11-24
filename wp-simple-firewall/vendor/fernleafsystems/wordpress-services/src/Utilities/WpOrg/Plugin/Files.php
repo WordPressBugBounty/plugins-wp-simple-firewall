@@ -79,19 +79,11 @@ class Files extends Services\Utilities\WpOrg\Base\PluginThemeFilesBase {
 	 * @return string|null - the path to the file, relative to Plugins Dir.
 	 */
 	public function getPluginPathFragmentFromPath( $file ) :?string {
-		$fragment = null;
-
-		if ( !Services\Services::WpFs()->isAbsPath( $file ) ) { // assume it's relative to ABSPATH
+		$FS = Services\Services::WpFs();
+		if ( !$FS->isAbsPath( $file ) ) { // assume it's relative to ABSPATH
 			$file = path_join( ABSPATH, $file );
 		}
-		$file = wp_normalize_path( $file );
-		$pluginsDir = wp_normalize_path( WP_PLUGIN_DIR );
-
-		if ( \strpos( $file, $pluginsDir ) === 0 ) {
-			$fragment = \ltrim( \str_replace( $pluginsDir, '', $file ), '/' );
-		}
-
-		return $fragment;
+		return $FS->getPathRelativeToDir( $file, WP_PLUGIN_DIR );
 	}
 
 	/**
