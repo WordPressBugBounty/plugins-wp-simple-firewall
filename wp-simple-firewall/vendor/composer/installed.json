@@ -540,17 +540,17 @@
         },
         {
             "name": "mlocati/ip-lib",
-            "version": "1.22.2",
-            "version_normalized": "1.22.2.0",
+            "version": "1.22.3",
+            "version_normalized": "1.22.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mlocati/ip-lib.git",
-                "reference": "e77fb3e5e7f58beb0778bbae02960e70364a8896"
+                "reference": "15e7e8f5730612b46044029e688469aec2bd5718"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mlocati/ip-lib/zipball/e77fb3e5e7f58beb0778bbae02960e70364a8896",
-                "reference": "e77fb3e5e7f58beb0778bbae02960e70364a8896",
+                "url": "https://api.github.com/repos/mlocati/ip-lib/zipball/15e7e8f5730612b46044029e688469aec2bd5718",
+                "reference": "15e7e8f5730612b46044029e688469aec2bd5718",
                 "shasum": ""
             },
             "require": {
@@ -560,7 +560,7 @@
                 "ext-pdo_sqlite": "*",
                 "phpunit/phpunit": "^4.8 || ^5.7 || ^6.5 || ^7.5 || ^8.5 || ^9.5"
             },
-            "time": "2026-11-23T16:58:56+00:00",
+            "time": "2026-11-27T15:38:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -598,7 +598,7 @@
             ],
             "support": {
                 "issues": "https://github.com/mlocati/ip-lib/issues",
-                "source": "https://github.com/mlocati/ip-lib/tree/1.22.2"
+                "source": "https://github.com/mlocati/ip-lib/tree/1.22.3"
             },
             "funding": [
                 {

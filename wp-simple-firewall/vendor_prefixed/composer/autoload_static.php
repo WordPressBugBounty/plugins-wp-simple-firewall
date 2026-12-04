@@ -4,7 +4,7 @@
 
 namespace AptowebDeps\Composer\Autoload;
 
-class ComposerStaticInit8bf1b48251c66f0e8e96465952e7967e
+class ComposerStaticInitd002d2bce493e99c6f28fd0c856637f0
 {
     public static $files = array (
         '9ef954d81cd6112db96657b52578069b' => __DIR__ . '/..' . '/beberlei/assert/lib/Assert/functions.php',
@@ -137,9 +137,9 @@ class ComposerStaticInit8bf1b48251c66f0e8e96465952e7967e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit8bf1b48251c66f0e8e96465952e7967e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit8bf1b48251c66f0e8e96465952e7967e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit8bf1b48251c66f0e8e96465952e7967e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitd002d2bce493e99c6f28fd0c856637f0::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitd002d2bce493e99c6f28fd0c856637f0::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitd002d2bce493e99c6f28fd0c856637f0::$classMap;
 
         }, null, ClassLoader::class);
     }
