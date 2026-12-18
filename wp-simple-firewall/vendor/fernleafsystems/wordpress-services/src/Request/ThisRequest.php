@@ -9,8 +9,8 @@ use FernleafSystems\Wordpress\Services\Utilities\Net\IpID;
 
 /**
  * @property Request          $request
- * @property \Carbon\Carbon   $carbon
- * @property \Carbon\Carbon   $carbon_tz
+ * @property \Carbon\Carbon   $carbon    - deprecated: use Utilities\Time\Timestamp with the request timestamp
+ * @property \Carbon\Carbon   $carbon_tz - deprecated: as $carbon
  *
  * @property string           $ip
  * @property bool             $ip_is_public
@@ -38,17 +38,21 @@ use FernleafSystems\Wordpress\Services\Utilities\Net\IpID;
  */
 class ThisRequest extends DynPropertiesClass {
 
+	private int $carbonAt;
+
 	public function __construct( array $params = [] ) {
-		$req = $this->request = $params[ 'request' ] ?? clone Services::Request();
+		// Resolve the detector before cloning so both requests share its cached identity.
+		$request = $params[ 'request' ] ?? Services::Request();
+		$detector = $request->getIpDetector();
+		$req = $params[ 'request' ] ?? clone $request;
 		unset( $params[ 'request' ] );
 
 		$WP = Services::WpGeneral();
 
 		$this->request = $req;
-		$this->carbon = $req->carbon();
-		$this->carbon_tz = $req->carbon( true );
+		$this->carbonAt = $req->ts();
 
-		$ipData = $req->getIpDetector()->getPublicRequestIPData();
+		$ipData = $detector->getPublicRequestIPData();
 		$this->ip = $ipData[ 'ip' ];
 		$this->ip_is_public = !empty( $this->ip ) && Services::IP()->isValidIp_PublicRemote( $this->ip );
 		$this->ip_id = $ipData[ 'ip_id' ];
@@ -80,6 +84,21 @@ class ThisRequest extends DynPropertiesClass {
 		$this->setupRest();
 	}
 
+	/**
+	 * The Carbon values are built on first read, so constructing the request never needs Carbon. They hold the time
+	 * the request was constructed, as they did when built here.
+	 */
+	public function __get( string $key ) {
+		if ( ( $key === 'carbon' || $key === 'carbon_tz' ) && !parent::__isset( $key ) ) {
+			$this->{$key} = Services::Request()->carbon( $key === 'carbon_tz' )->setTimestamp( $this->carbonAt );
+		}
+		return parent::__get( $key );
+	}
+
+	public function __isset( string $key ) :bool {
+		return $key === 'carbon' || $key === 'carbon_tz' || parent::__isset( $key );
+	}
+
 	protected function determineHost() :string {
 		$host = (string)\wp_parse_url( Services::WpGeneral()->getWpUrl(), \PHP_URL_HOST );
 		if ( empty( $host ) ) {
@@ -98,11 +117,21 @@ class ThisRequest extends DynPropertiesClass {
 	}
 
 	protected function setupRest() {
-		add_action( 'init', function () {
+		$setRoot = function () {
 			if ( !isset( $this->rest_api_root ) ) {
 				$this->rest_api_root = rest_url();
 			}
-		}, -10 );
+		};
+		if ( did_action( 'init' ) ) {
+			$setRoot();
+		}
+		else {
+			add_action( 'init', $setRoot, -10 );
+		}
+
+		if ( did_action( 'rest_api_init' ) ) {
+			$this->rest_server = rest_get_server();
+		}
 		add_action( 'rest_api_init', function ( $wp_rest_server = null ) {
 			$this->rest_server = $wp_rest_server instanceof \WP_REST_Server ? $wp_rest_server : null;
 		}, 0 );

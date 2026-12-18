@@ -81,14 +81,7 @@ class RequestIpDetect extends BaseIP {
 				$this->visitorIP[ 'ip' ] = current( current( $result ) );
 				$this->visitorIP[ 'all_ips' ] = $result;
 
-				try {
-					$ipIDer = new IpID( $this->visitorIP[ 'ip' ], Services::Request()->getUserAgent() );
-					$identity = $ipIDer->run()[ 0 ];
-				}
-				catch ( \Exception $e ) {
-					$identity = IpID::UNKNOWN;
-				}
-				$this->visitorIP[ 'ip_id' ] = $identity === IpID::VISITOR ? IpID::UNKNOWN : $identity;
+				$this->visitorIP[ 'ip_id' ] = IpID::RequestIdentity( $this->visitorIP[ 'ip' ] );
 			}
 		}
 		return $this->visitorIP;

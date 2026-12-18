@@ -131,6 +131,8 @@ class Request extends DynPropertiesClass {
 
 	/**
 	 * @param bool $setTimezone - useful only when you're reporting times or displaying
+	 * @deprecated 3.18 - use ts() with Utilities\Time\Timestamp. When another plugin's copy of this library is the one
+	 *             loaded, this returns that plugin's Carbon, which fails the type checks in code built on a different copy.
 	 */
 	public function carbon( $setTimezone = false, bool $userLocale = true ) :Carbon {
 		$WP = Services::WpGeneral();

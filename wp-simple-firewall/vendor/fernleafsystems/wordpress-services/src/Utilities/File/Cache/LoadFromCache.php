@@ -12,9 +12,7 @@ class LoadFromCache extends Base {
 
 		$def = $this->getCacheDef();
 		$file = $this->getCacheFile();
-		$nExpireBoundary = Services::Request()
-								   ->carbon()
-								   ->subSeconds( $def->expiration )->timestamp;
+		$nExpireBoundary = Services::Request()->ts() - $def->expiration;
 		if ( $FS->exists( $file ) && $FS->getModifiedTime( $file ) > $nExpireBoundary ) {
 			$sJson = $FS->getFileContent( $file, true );
 			if ( !empty( $sJson ) ) {

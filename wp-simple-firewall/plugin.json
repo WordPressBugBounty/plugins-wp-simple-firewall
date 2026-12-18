@@ -1,8 +1,8 @@
 {
     "properties": {
-        "version": "22.5.2",
-        "release_timestamp": 1796400000,
-        "build": "202612.0402",
+        "version": "22.6.0",
+        "release_timestamp": 1797583000,
+        "build": "202612.1801",
         "slug_parent": "icwp",
         "slug_plugin": "wpsf",
         "text_domain": "wp-simple-firewall",
@@ -3320,10 +3320,7 @@
             },
             {
                 "key": "frequency_alert",
-                "section": "section_reporting",
-                "zone_comp_slugs": [
-                    "reporting"
-                ],
+                "section": "section_hidden",
                 "type": "select",
                 "default": "daily",
                 "value_options": [
@@ -3345,7 +3342,8 @@
                 "beacon_id": 233,
                 "name": "Alert Reports Frequency",
                 "summary": "How Often Should You Be Sent Reports With Important Alerts",
-                "description": "Decide when you should be sent alert digests covering new critical issues and older unresolved critical issues on your site."
+                "description": "Decide when you should be sent alert digests covering new critical issues and older unresolved critical issues on your site.",
+                "transferable": false
             },
             {
                 "key": "frequency_info",
@@ -3372,9 +3370,9 @@
                 "link_info": "https://clk.shldscrty.com/ha",
                 "link_blog": "",
                 "beacon_id": 232,
-                "name": "Info Reports Frequency",
-                "summary": "How Often Should You Be Sent Information Reports",
-                "description": "Decide when you should be sent informational status reports covering current alert status, site activity, and broader security reporting detail."
+                "name": "Security summary",
+                "summary": "A round-up of site activity and outstanding issues.",
+                "description": "Choose how often to receive a security summary. This does not change your alerts."
             },
             {
                 "key": "instant_alert_shield_deactivated",
@@ -3424,7 +3422,7 @@
                 "beacon_id": 788,
                 "link_info": "",
                 "link_blog": "",
-                "name": "Cloaked Plugins",
+                "name": "Hidden plugins",
                 "summary": "Be alerted when a plugin is cloaked from the WordPress admin list",
                 "description": "Be alerted when a plugin or must-use plugin exists on disk but is cloaked from the WordPress admin plugin list."
             },
@@ -3438,7 +3436,7 @@
                 "premium": true,
                 "cap": "instant_alerts",
                 "type": "select",
-                "default": "disabled",
+                "default": "email",
                 "value_options": [
                     {
                         "value_key": "disabled",
@@ -3525,12 +3523,146 @@
                 "transferable": false
             },
             {
-                "key": "instant_alert_vulnerabilities",
+                "key": "scan_alert_malware",
                 "section": "section_alerts",
                 "zone_comp_slugs": [
                     "instant_alerts",
                     "reporting"
                 ],
+                "type": "select",
+                "default": "email",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Potential malware",
+                "summary": "Email me when a scan finds potential malware.",
+                "description": "Email me when a scan finds potential malware."
+            },
+            {
+                "key": "scan_alert_vulnerabilities",
+                "section": "section_alerts",
+                "zone_comp_slugs": [
+                    "instant_alerts",
+                    "reporting"
+                ],
+                "type": "select",
+                "default": "email",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Vulnerable plugins or themes",
+                "summary": "Email me when a scan finds a vulnerable plugin or theme.",
+                "description": "Email me when a scan finds a vulnerable plugin or theme."
+            },
+            {
+                "key": "scan_alert_core",
+                "section": "section_alerts",
+                "zone_comp_slugs": [
+                    "instant_alerts",
+                    "reporting"
+                ],
+                "type": "select",
+                "default": "email",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Modified WordPress core files",
+                "summary": "Email me when a scan finds changes to WordPress core files.",
+                "description": "Email me when a scan finds changes to WordPress core files."
+            },
+            {
+                "key": "scan_alert_plugins",
+                "section": "section_alerts",
+                "zone_comp_slugs": [
+                    "instant_alerts",
+                    "reporting"
+                ],
+                "type": "select",
+                "default": "email",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Modified plugin files",
+                "summary": "Email me when a scan finds changed plugin files.",
+                "description": "Email me when a scan finds changed plugin files."
+            },
+            {
+                "key": "scan_alert_themes",
+                "section": "section_alerts",
+                "zone_comp_slugs": [
+                    "instant_alerts",
+                    "reporting"
+                ],
+                "type": "select",
+                "default": "email",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Modified theme files",
+                "summary": "Email me when a scan finds changed theme files.",
+                "description": "Email me when a scan finds changed theme files."
+            },
+            {
+                "key": "scan_alert_abandoned",
+                "section": "section_alerts",
+                "zone_comp_slugs": [
+                    "instant_alerts",
+                    "reporting"
+                ],
+                "type": "select",
+                "default": "disabled",
+                "value_options": [
+                    {
+                        "value_key": "disabled",
+                        "text": "Disabled"
+                    },
+                    {
+                        "value_key": "email",
+                        "text": "Email"
+                    }
+                ],
+                "name": "Abandoned plugins",
+                "summary": "Email me when a scan finds an abandoned plugin.",
+                "description": "Email me when a scan finds an abandoned plugin."
+            },
+            {
+                "key": "instant_alert_vulnerabilities",
+                "section": "section_hidden",
                 "premium": true,
                 "cap": "instant_alerts",
                 "type": "select",
@@ -3551,7 +3683,8 @@
                 "link_blog": "",
                 "name": "Vulnerabilities",
                 "summary": "Be alerted to discovery of any vulnerable plugin/theme",
-                "description": "Be alerted to discovery of any vulnerable plugin/theme."
+                "description": "Be alerted to discovery of any vulnerable plugin/theme.",
+                "transferable": false
             },
             {
                 "key": "instant_alert_filelocker",
@@ -3563,7 +3696,7 @@
                 "premium": true,
                 "cap": "instant_alerts",
                 "type": "select",
-                "default": "disabled",
+                "default": "email",
                 "value_options": [
                     {
                         "value_key": "disabled",
@@ -4651,7 +4784,27 @@
                             "macro_type": "varchar",
                             "comment": "Event Slug"
                         }
-                    }
+                    },
+                    "indices": [
+                        {
+                            "key_name": "event_slug",
+                            "columns": [
+                                "event_slug"
+                            ]
+                        },
+                        {
+                            "key_name": "updated_at",
+                            "columns": [
+                                "updated_at"
+                            ]
+                        },
+                        {
+                            "key_name": "created_at",
+                            "columns": [
+                                "created_at"
+                            ]
+                        }
+                    ]
                 },
                 "activity_logs_meta": {
                     "name": "Activity Log Meta Data",
@@ -4677,7 +4830,26 @@
                             "macro_type": "text",
                             "comment": "Meta Data"
                         }
-                    }
+                    },
+                    "indices": [
+                        {
+                            "key_name": "log_ref_meta_key",
+                            "columns": [
+                                "log_ref",
+                                "meta_key"
+                            ]
+                        },
+                        {
+                            "key_name": "meta_value_key",
+                            "columns": [
+                                "meta_value",
+                                "meta_key"
+                            ],
+                            "lengths": {
+                                "meta_value": 100
+                            }
+                        }
+                    ]
                 },
                 "activity_snapshots": {
                     "name": "Site Snapshots",
@@ -4816,10 +4988,6 @@
                         "bypass_at": {
                             "macro_type": "timestamp",
                             "comment": "Bypass"
-                        },
-                        "snsent_at": {
-                            "macro_type": "timestamp",
-                            "comment": "Sent To ShieldNET"
                         }
                     }
                 },
@@ -5352,6 +5520,31 @@
                         }
                     }
                 },
+                "malware_chunks": {
+                    "name": "Malware Sample Chunks",
+                    "slug": "malware_chunks",
+                    "is_core": false,
+                    "autoexpire": 0,
+                    "has_created_at": false,
+                    "has_updated_at": false,
+                    "has_deleted_at": false,
+                    "cols_custom": {
+                        "malware_ref": {
+                            "macro_type": "foreign_key_id",
+                            "foreign_key": {
+                                "ref_table": "icwp_wpsf_malware"
+                            }
+                        },
+                        "field": {
+                            "macro_type": "varchar",
+                            "length": 12
+                        },
+                        "data": {
+                            "macro_type": "mediumtext",
+                            "comment": "Base64 sample or signature segment, ordered by ID"
+                        }
+                    }
+                },
                 "mfa": {
                     "name": "MFA",
                     "slug": "mfa",
@@ -5526,7 +5719,38 @@
                         "meta": {
                             "macro_type": "meta"
                         }
-                    }
+                    },
+                    "indices": [
+                        {
+                            "key_name": "uid_created_at",
+                            "columns": [
+                                "uid",
+                                "created_at"
+                            ]
+                        },
+                        {
+                            "key_name": "created_at",
+                            "columns": [
+                                "created_at"
+                            ]
+                        },
+                        {
+                            "key_name": "type_code_offense_created_at",
+                            "columns": [
+                                "type",
+                                "code",
+                                "offense",
+                                "created_at"
+                            ]
+                        },
+                        {
+                            "key_name": "ip_ref_created_at",
+                            "columns": [
+                                "ip_ref",
+                                "created_at"
+                            ]
+                        }
+                    ]
                 },
                 "scan_result_items": {
                     "name": "Scan Result Items",
@@ -6718,6 +6942,14 @@
                 ],
                 "level": "warning",
                 "offense": true
+            },
+            "notification_email_failed": {
+                "audit_params": [
+                    "type"
+                ],
+                "audit_multiple": true,
+                "level": "warning",
+                "stat": false
             },
             "report_generated": {
                 "audit_params": [

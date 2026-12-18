@@ -13,6 +13,11 @@ class IpID {
 	public const THIS_SERVER = 'server';
 
 	/**
+	 * How long a verified crawler IP is trusted before it's verified again (2 weeks).
+	 */
+	private const CRAWLER_IP_LIFETIME = 1209600;
+
+	/**
 	 * @var string
 	 */
 	private $ip;
@@ -39,71 +44,70 @@ class IpID {
 	/**
 	 * Identifies the IP address and returns its identity key at index 0 and display name at index 1.
 	 *
-	 * @return string[]
+	 * @return array{0:string,1:string}
 	 * @throws \Exception
 	 */
 	public function run() :array {
+		$identity = $this->identify();
+		if ( $identity[ 0 ] === self::UNKNOWN && Services::IP()->IpIn( $this->ip, [ Services::Request()->ip() ] ) ) {
+			$identity = [ self::VISITOR, 'You' ];
+		}
+		return $identity;
+	}
+
+	/**
+	 * Request detection already knows the visitor IP. Only standalone lookups need the "You" label.
+	 */
+	public static function RequestIdentity( string $ip ) :string {
+		try {
+			return ( new self( $ip, Services::Request()->getUserAgent() ) )->identify()[ 0 ];
+		}
+		catch ( \Exception $e ) {
+			return self::UNKNOWN;
+		}
+	}
+
+	/**
+	 * @return array{0:string,1:string}
+	 * @throws \Exception
+	 */
+	private function identify() :array {
 		$srvIP = Services::IP();
 		if ( !$srvIP->isValidIp( $this->ip ) ) {
 			throw new \Exception( "A valid IP address was not provided." );
 		}
 
-		$theSlug = null;
-		$theName = null;
-
 		if ( $srvIP->isTrueLoopback( $this->ip ) ) {
-			$theSlug = self::LOOPBACK;
-			$theName = 'Loopback';
+			return [ self::LOOPBACK, 'Loopback' ];
 		}
-		elseif ( $srvIP->isPrivateIP( $this->ip ) ) {
-			[ $theSlug, $theName ] = $this->getFallbackIdentity();
-		}
-		elseif ( $srvIP->IpIn( $this->ip, $srvIP->getServerPublicIPs() ) ) {
-			$theSlug = self::THIS_SERVER;
-			$theName = 'This Server';
-		}
-		else {
-			$bots = Services::ServiceProviders()->getProviders();
-			if ( empty( $bots[ 'services' ] ) || empty( $bots[ 'crawlers' ] ) ) {
+
+		if ( !$srvIP->isPrivateIP( $this->ip ) ) {
+			if ( $srvIP->IpIn( $this->ip, $srvIP->getServerPublicIPs() ) ) {
+				return [ self::THIS_SERVER, 'This Server' ];
+			}
+
+			$providers = Services::ServiceProviders()->getProviders();
+			if ( empty( $providers ) ) {
 				throw new \Exception( 'Could not request Provider IPs' );
 			}
 
-			foreach ( [ 'services', 'crawlers' ] as $type ) {
-				foreach ( $bots[ $type ] as $slug => $provider ) {
-					// For "services" we don't need to verify the agent as the IPs are fixed.
+			// A fixed crawler range takes precedence over an overlapping service range.
+			foreach ( [ 'crawlers', 'services' ] as $type ) {
+				foreach ( $providers[ $type ] as $slug => $provider ) {
 					if ( self::IsIpInProviderCollection( $this->ip, $provider ) ) {
-						$theSlug = $slug;
-						$theName = $provider[ 'name' ];
-						break;
+						return [ $slug, $provider[ 'name' ] ];
 					}
 				}
 			}
 
-			if ( empty( $theSlug ) ) {
-				foreach ( $bots[ 'crawlers' ] as $slug => $crawler ) {
-					if ( $this->checkCrawler( $slug, $crawler ) ) {
-						$theSlug = $slug;
-						$theName = $crawler[ 'name' ];
-						break;
-					}
+			foreach ( $providers[ 'crawlers' ] as $slug => $crawler ) {
+				if ( $this->checkCrawler( $slug, $crawler ) ) {
+					return [ $slug, $crawler[ 'name' ] ];
 				}
-			}
-
-			if ( empty( $theSlug ) ) {
-				[ $theSlug, $theName ] = $this->getFallbackIdentity();
 			}
 		}
 
-		return [ $theSlug, $theName ];
-	}
-
-	/**
-	 * @return array{0:string,1:string}
-	 */
-	private function getFallbackIdentity() :array {
-		return Services::IP()->IpIn( $this->ip, [ Services::Request()->ip() ] )
-			? [ self::VISITOR, 'You' ]
-			: [ self::UNKNOWN, 'Unknown' ];
+		return [ self::UNKNOWN, 'Unknown' ];
 	}
 
 	public static function IsIpInProviderCollection( string $ip, array $collection ) :bool {
@@ -149,15 +153,16 @@ class IpID {
 
 		$updateIpStorage = false;
 		$hostnameRegex = $crawlerSpec[ 'host_pattern' ] ?? null;
-		if ( \array_key_exists( $this->ip, $crawlerIPs[ $crawlerSlug ] ) ) {
-			$updateIpStorage = $now - $crawlerIPs[ $crawlerSlug ][ $this->ip ] > 60;
-		}
-		elseif ( $this->verifyDNS && $this->hasValidHostPattern( $hostnameRegex )
-				 && ( $this->ignoreUserAgentInChecks || $this->verifyAgent( $crawlerSpec ) ) ) {
+		// A verified IP is trusted until it expires, and is then verified again like an unknown IP.
+		$verifiedAt = $crawlerIPs[ $crawlerSlug ][ $this->ip ] ?? null;
+		$isVerified = $verifiedAt !== null && $now - $verifiedAt < self::CRAWLER_IP_LIFETIME;
+		if ( !$isVerified && $this->verifyDNS && $this->hasValidHostPattern( $hostnameRegex )
+			 && ( $this->ignoreUserAgentInChecks || $this->verifyAgent( $crawlerSpec ) ) ) {
 			// Only verify IP if the UserAgent is provided.
 			if ( ( new VerifyHostToIP( $this->ip, $crawlerSlug, $hostnameRegex ) )->run() ) {
 				$updateIpStorage = true;
 				$crawlerIPs[ $crawlerSlug ][ $this->ip ] = $now;
+				$isVerified = true;
 			}
 		}
 
@@ -166,13 +171,13 @@ class IpID {
 			foreach ( \array_keys( $crawlerIPs ) as $slug ) {
 				$crawlerIPs[ $slug ] = \array_filter(
 					$crawlerIPs[ $slug ],
-					fn( int $ts ) => ( $now - $ts ) < \WEEK_IN_SECONDS*2
+					fn( int $ts ) => ( $now - $ts ) < self::CRAWLER_IP_LIFETIME
 				);
 			}
 			Transient::Set( 'apto_crawlerips', $crawlerIPs, defined( '\MONTH_IN_SECONDS' ) ? \MONTH_IN_SECONDS : \WEEK_IN_SECONDS*4 );
 		}
 
-		return \array_key_exists( $this->ip, $crawlerIPs[ $crawlerSlug ] );
+		return $isVerified;
 	}
 
 	private function hasValidHostPattern( $hostnameRegex ) :bool {

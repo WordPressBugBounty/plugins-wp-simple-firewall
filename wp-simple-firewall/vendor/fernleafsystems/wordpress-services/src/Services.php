@@ -29,7 +29,8 @@ class Services {
 		$this->registerAll();
 		// initiate these early
 		self::CustomHooks();
-		self::ThisRequest();
+		// Snapshot the input now, but let the plugin configure its IP source before detection.
+		self::Request();
 		self::WpCron();
 	}
 

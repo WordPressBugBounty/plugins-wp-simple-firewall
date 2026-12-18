@@ -34,24 +34,77 @@ class ServiceProviders {
 	}
 
 	/**
-	 * @return array[][]
+	 * Preserves provider order within each group and returns both groups, or an empty array if no source is usable.
+	 * @return array<string,array<string,array>>
 	 */
 	public function getProviders() :array {
 		if ( $this->providers === null ) {
-			$IPs = Transient::Get( 'apto_provider_ips' );
-			if ( empty( $IPs ) || !\is_array( $IPs ) ) {
-				$IPs = ( new ProviderIPs() )->getIPs();
-				if ( empty( $IPs ) ) { // fallback
+			$providers = $this->normalizeProviders( Transient::Get( 'apto_provider_ips' ) );
+			if ( empty( $providers ) ) {
+				$providers = $this->normalizeProviders( ( new ProviderIPs() )->getIPs() );
+				if ( empty( $providers ) ) {
 					$raw = Services::Data()->readFileWithInclude( Services::DataDir( 'service_providers.json' ) );
-					if ( !empty( $raw ) ) {
-						$IPs = \json_decode( $raw, true );
-					}
+					$providers = $this->normalizeProviders( \json_decode( (string)$raw, true ) );
 				}
-				Transient::Set( 'apto_provider_ips', $IPs, HOUR_IN_SECONDS*6 );
+				Transient::Set( 'apto_provider_ips', $providers, HOUR_IN_SECONDS*6 );
 			}
-			$this->providers = \is_array( $IPs ) ? $IPs : [];
+			$this->providers = $providers;
 		}
 		return $this->providers;
+	}
+
+	private function normalizeProviders( $data ) :array {
+		$providers = [];
+		foreach ( [ self::TYPES_SERVICES, self::TYPES_CRAWLERS ] as $type ) {
+			if ( !\is_array( $data ) || !\is_array( $data[ $type ] ?? null ) ) {
+				return [];
+			}
+			$providers[ $type ] = \array_filter( $data[ $type ], [ $this, 'isValidProvider' ], \ARRAY_FILTER_USE_BOTH );
+			if ( empty( $providers[ $type ] ) ) {
+				return [];
+			}
+		}
+		return $providers;
+	}
+
+	private function isValidProvider( $provider, $slug ) :bool {
+		if ( !\is_string( $slug ) || \trim( $slug ) === '' || !\is_array( $provider ) ) {
+			return false;
+		}
+		if ( !\is_string( $provider[ 'name' ] ?? null ) || \trim( $provider[ 'name' ] ) === '' ) {
+			return false;
+		}
+		if ( \array_key_exists( 'host_pattern', $provider ) && !\is_string( $provider[ 'host_pattern' ] ) ) {
+			return false;
+		}
+		foreach ( [ 'type', 'agents', 'identity_user_agent_patterns' ] as $field ) {
+			if ( \array_key_exists( $field, $provider ) && !$this->isStringList( $provider[ $field ] ) ) {
+				return false;
+			}
+		}
+		if ( \array_key_exists( 'ips', $provider ) ) {
+			if ( !\is_array( $provider[ 'ips' ] ) ) {
+				return false;
+			}
+			foreach ( $provider[ 'ips' ] as $version => $ranges ) {
+				if ( ( $version !== 4 && $version !== 6 ) || !$this->isStringList( $ranges ) ) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private function isStringList( $values ) :bool {
+		if ( !\is_array( $values ) ) {
+			return false;
+		}
+		foreach ( $values as $value ) {
+			if ( !\is_string( $value ) || \trim( $value ) === '' ) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public function getProviders_Flat() :array {

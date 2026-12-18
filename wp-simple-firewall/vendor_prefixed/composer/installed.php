@@ -2,8 +2,8 @@
   'root' => 
   array (
     'name' => 'fernleafsystems/wp-plugin-shield',
-    'pretty_version' => '22.3.x-dev',
-    'version' => '22.3.9999999.9999999-dev',
+    'pretty_version' => '22.6.x-dev',
+    'version' => '22.6.9999999.9999999-dev',
     'reference' => NULL,
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
@@ -28,9 +28,9 @@
     ),
     'crowdsec/capi-client' => 
     array (
-      'pretty_version' => 'v3.5.3',
-      'version' => '3.5.3.0',
-      'reference' => 'fe366acb0a035eee4f8dc92c16015e4a1de5004a',
+      'pretty_version' => 'v3.6.0',
+      'version' => '3.6.0.0',
+      'reference' => '71f9c0041305d4cf68ced53972c746b057cbde96',
       'type' => 'library',
       'install_path' => __DIR__ . '/../crowdsec/capi-client',
       'aliases' => 
@@ -40,9 +40,9 @@
     ),
     'crowdsec/common' => 
     array (
-      'pretty_version' => 'v3.0.1',
-      'version' => '3.0.1.0',
-      'reference' => '52c8481abdfe5f3c5f42b302ef12024bce62e349',
+      'pretty_version' => 'v3.1.0',
+      'version' => '3.1.0.0',
+      'reference' => '984942c412539a75fe5487c37febcbf01990ce4e',
       'type' => 'library',
       'install_path' => __DIR__ . '/../crowdsec/common',
       'aliases' => 

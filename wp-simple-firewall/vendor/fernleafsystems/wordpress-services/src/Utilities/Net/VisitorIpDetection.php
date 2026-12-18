@@ -46,17 +46,8 @@ class VisitorIpDetection extends BaseIP {
 
 	public function getIPIdentity() :string {
 		if ( empty( $this->identity ) ) {
-			$this->identity = IpID::UNKNOWN;
-			if ( !empty( $this->getIP() ) ) {
-				try {
-					$this->identity = ( new IpID( $this->getIP(), Services::Request()->getUserAgent() ) )->run()[ 0 ];
-					if ( $this->identity === IpID::VISITOR ) {
-						$this->identity = IpID::UNKNOWN;
-					}
-				}
-				catch ( \Exception $e ) {
-				}
-			}
+			$ip = $this->getIP();
+			$this->identity = empty( $ip ) ? IpID::UNKNOWN : IpID::RequestIdentity( $ip );
 		}
 		return $this->identity;
 	}

@@ -103,6 +103,14 @@ class Curl extends AbstractRequestHandler
         $url = $request->getUri();
         $parameters = $request->getParams();
         $rawBody = $request instanceof AppSecRequest ? $request->getRawBody() : '';
+        if ($request instanceof AppSecRequest) {
+            /**
+             * The original Host header must not be forwarded: cURL would send it instead of the AppSec host,
+             * which breaks host-based routing (reverse proxies, virtual hosts). Same as FileGetContents.
+             * In all cases, for AppSec requests, the originating host is sent in the X-Crowdsec-Appsec-Host header.
+             */
+            unset($headers['Host']);
+        }
         $options = [
             \CURLOPT_HEADER => false,
             \CURLOPT_RETURNTRANSFER => true,

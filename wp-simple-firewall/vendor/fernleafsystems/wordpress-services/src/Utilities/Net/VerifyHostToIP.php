@@ -4,7 +4,6 @@ namespace FernleafSystems\Wordpress\Services\Utilities\Net;
 
 use FernleafSystems\Wordpress\Services\Services;
 use FernleafSystems\Wordpress\Services\Utilities\Integrations\AptoWebApi\Api;
-use IPLib\Address\Type;
 
 class VerifyHostToIP {
 
@@ -22,6 +21,10 @@ class VerifyHostToIP {
 
 	public function run() :bool {
 		$srvIP = Services::IP();
+		$version = (int)$srvIP->getIpVersion( $this->ip );
+		if ( DNS::MissingVerificationFunctions( $version ) !== [] ) {
+			return false;
+		}
 
 		$isVerifiedCrawlerBot = false;
 
@@ -30,29 +33,14 @@ class VerifyHostToIP {
 		if ( !empty( $hostname ) ) {
 
 			if ( $hostname !== $this->ip ) {
-				// 2. Does the hostname match the pattern we're expecting?
-				$isHostnameMatch = \preg_match( $this->hostnameRegex, $hostname );
-				if ( $isHostnameMatch ) {
-
-					$forwardIP = DNS::Forward( $hostname );
-
-					// i.e. the IP could be resolved from the host.
-					if ( $forwardIP !== $hostname && $srvIP->isValidIp( $forwardIP ) ) {
-
-						// 3. Did the forward DNS lookup bring us back to the original IP? Win!
-						if ( $srvIP->IpIn( $forwardIP, [ $this->ip ] ) ) {
-							$isVerifiedCrawlerBot = true;
-						}
-						elseif ( $srvIP->getIpVersion( $forwardIP ) !== $srvIP->getIpVersion( $this->ip ) ) {
-							// Perhaps the IP we started with was maybe IPv6, but the forward lookup was IPv4 (or vice-versa)
-							// Now we need to test whether the rDNS for the new forward IP brings us back to the same hostname.
-							$isVerifiedCrawlerBot = DNS::Reverse( $forwardIP ) === $hostname;
-						}
-					}
-				}
+				// 2. The hostname is the crawler's, and 3. it resolves back to this IP. The lookup is in the IP's own
+				// version, because an IPv6 crawler's hostname may have no IPv4 address. Anyone can point their own
+				// IP's reverse DNS at a crawler's hostname, so only the hostname's own addresses verify it.
+				$isVerifiedCrawlerBot = \preg_match( $this->hostnameRegex, $hostname )
+										&& $srvIP->IpIn( $this->ip, DNS::ForwardAll( $hostname, $version ) );
 			}
 			// rDNS failed, and is IPv6
-			elseif ( $srvIP->version( $this->ip ) === Type::T_IPv6 ) {
+			elseif ( $version === 6 ) {
 				if ( $this->crawler === 'facebook' ) {
 					$result = ( new Api() )->geoIP( $this->ip );
 					if ( \str_contains( \strtolower( $result[ 'asn' ][ 'organization' ] ?? '' ), 'facebook' ) ) {

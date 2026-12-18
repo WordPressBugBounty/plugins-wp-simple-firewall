@@ -2,9 +2,9 @@
 
 namespace FernleafSystems\Wordpress\Plugin\Core\Databases\Base;
 
-use Carbon\Carbon;
 use FernleafSystems\Wordpress\Plugin\Core\Databases\Exceptions\ColumnDoesNotExistException;
 use FernleafSystems\Wordpress\Services\Services;
+use FernleafSystems\Wordpress\Services\Utilities\Time\Timestamp;
 
 abstract class BaseQuery {
 
@@ -260,40 +260,43 @@ abstract class BaseQuery {
 	 * @return $this
 	 */
 	public function filterByBoundary_Day( int $ts ) {
-		$carbon = ( new Carbon() )->setTimestamp( $ts );
-		return $this->filterByBoundary( $carbon->startOfDay()->timestamp, $carbon->endOfDay()->timestamp );
+		return $this->filterByBoundaryOf( 'day', $ts );
 	}
 
 	/**
 	 * @return $this
 	 */
 	public function filterByBoundary_Hour( int $ts ) {
-		$carbon = ( new Carbon() )->setTimestamp( $ts );
-		return $this->filterByBoundary( $carbon->startOfHour()->timestamp, $carbon->endOfHour()->timestamp );
+		return $this->filterByBoundaryOf( 'hour', $ts );
 	}
 
 	/**
 	 * @return $this
 	 */
 	public function filterByBoundary_Month( int $ts ) {
-		$carbon = ( new Carbon() )->setTimestamp( $ts );
-		return $this->filterByBoundary( $carbon->startOfMonth()->timestamp, $carbon->endOfMonth()->timestamp );
+		return $this->filterByBoundaryOf( 'month', $ts );
 	}
 
 	/**
 	 * @return $this
 	 */
 	public function filterByBoundary_Week( int $ts ) {
-		$carbon = ( new Carbon() )->setTimestamp( $ts );
-		return $this->filterByBoundary( $carbon->startOfWeek()->timestamp, $carbon->endOfWeek()->timestamp );
+		return $this->filterByBoundaryOf( 'week', $ts );
 	}
 
 	/**
 	 * @return $this
 	 */
 	public function filterByBoundary_Year( int $ts ) {
-		$carbon = ( new Carbon() )->setTimestamp( $ts );
-		return $this->filterByBoundary( $carbon->startOfYear()->timestamp, $carbon->endOfYear()->timestamp );
+		return $this->filterByBoundaryOf( 'year', $ts );
+	}
+
+	/**
+	 * The hour, day, week (Monday to Sunday), month or year containing the timestamp, in UTC.
+	 * @return $this
+	 */
+	private function filterByBoundaryOf( string $unit, int $ts ) {
+		return $this->filterByBoundary( Timestamp::StartOf( $unit, $ts, 'UTC' ), Timestamp::EndOf( $unit, $ts, 'UTC' ) );
 	}
 
 	/**

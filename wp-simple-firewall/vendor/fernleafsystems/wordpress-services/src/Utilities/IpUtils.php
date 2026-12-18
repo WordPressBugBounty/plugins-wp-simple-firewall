@@ -24,15 +24,39 @@ class IpUtils {
 	 */
 	public static function IpIn( string $ip, array $ipsOrRanges, bool $throwException = false ) :bool {
 		$in = false;
-		$IP = Factory::parseRangeString( $ip );
 
-		if ( empty( $IP ) ) {
+		// Avoid parsing thousands of individual provider addresses as IPLib ranges.
+		$needleBounds = self::PlainIpv4Bounds( $ip );
+		$needle6 = $needleBounds === null && self::CanPackIpv6() ? self::PackedIpv6Address( $ip ) : null;
+		$needsRangeParser = $needleBounds === null && $needle6 === null;
+		$IP = $needsRangeParser ? Factory::parseRangeString( $ip ) : null;
+
+		if ( $needsRangeParser && empty( $IP ) ) {
 			if ( $throwException ) {
 				throw new NotAnIpAddressOrRangeException( $ip );
 			}
 		}
 		else {
 			foreach ( $ipsOrRanges as $ipOrRangeHaystack ) {
+				$hayBounds = $needleBounds !== null && \is_string( $ipOrRangeHaystack ) ? self::PlainIpv4Bounds( $ipOrRangeHaystack ) : null;
+				if ( $hayBounds !== null ) {
+					if ( $hayBounds[ 0 ] <= $needleBounds[ 0 ] && $needleBounds[ 1 ] <= $hayBounds[ 1 ] ) {
+						$in = true;
+						break;
+					}
+					continue;
+				}
+
+				$hay6 = $needle6 !== null && \is_string( $ipOrRangeHaystack ) ? self::PackedIpv6Address( $ipOrRangeHaystack ) : null;
+				if ( $hay6 !== null ) {
+					if ( $needle6 === $hay6 ) {
+						return true;
+					}
+					continue;
+				}
+
+				// IPv6 subnets could also be optimised later. For now IPLib handles them.
+				$IP ??= Factory::parseRangeString( $ip );
 				$range = Factory::parseRangeString( $ipOrRangeHaystack );
 				if ( empty( $range ) ) {
 					if ( $throwException ) {
@@ -46,6 +70,35 @@ class IpUtils {
 			}
 		}
 		return $in;
+	}
+
+	private static function CanPackIpv6() :bool {
+		return \function_exists( 'inet_pton' ) && \inet_pton( '::1' ) !== false;
+	}
+
+	private static function PackedIpv6Address( string $ip ) :?string {
+		if ( !\filter_var( $ip, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6 ) ) {
+			return null;
+		}
+		$packed = \inet_pton( $ip );
+		return $packed === false ? null : $packed;
+	}
+
+	/**
+	 * First and last address, as integers, of a plain IPv4 address ("a.b.c.d") or CIDR ("a.b.c.d/n").
+	 * Null for anything else, including on 32-bit PHP where the addresses don't fit in an int.
+	 * @return array{0:int,1:int}|null
+	 */
+	private static function PlainIpv4Bounds( string $ipOrRange ) :?array {
+		if ( \PHP_INT_SIZE < 8
+			 || !\preg_match( '#^(\d{1,3}(?:\.\d{1,3}){3})(?:/([0-9]|[12][0-9]|3[0-2]))?$#D', $ipOrRange, $parts )
+			 || \filter_var( $parts[ 1 ], \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV4 ) === false ) {
+			return null;
+		}
+		$prefix = isset( $parts[ 2 ] ) ? (int)$parts[ 2 ] : 32;
+		$mask = $prefix === 0 ? 0 : ( 0xFFFFFFFF << ( 32 - $prefix ) ) & 0xFFFFFFFF;
+		$first = \ip2long( $parts[ 1 ] ) & $mask;
+		return [ $first, $first | ( ~$mask & 0xFFFFFFFF ) ];
 	}
 
 	/**
@@ -133,8 +186,8 @@ class IpUtils {
 	 * @see    https://github.com/dsp/v6tools
 	 */
 	public static function checkIp6( $requestIp, $ip ) :bool {
-		if ( !( ( extension_loaded( 'sockets' ) && defined( 'AF_INET6' ) ) || @inet_pton( '::1' ) ) ) {
-			throw new \Exception( 'Unable to check Ipv6. Check that PHP was not compiled with option "disable-ipv6".' );
+		if ( !self::CanPackIpv6() ) {
+			throw new \Exception( 'Native IPv6 address packing is unavailable.' );
 		}
 
 		if ( false !== \strpos( $ip, '/' ) ) {
@@ -251,14 +304,9 @@ class IpUtils {
 	 * @param string $IP
 	 */
 	public function isTrueLoopback( $IP ) :bool {
-		try {
-			$LB = ( $this->getIpVersion( $IP ) == 4 && $this->checkIp4( $IP, '127.0.0.0/8' ) )
-				  || ( $this->getIpVersion( $IP == 6 ) && $this->checkIp6( $IP, '::1/128' ) );
-		}
-		catch ( \Exception $e ) {
-			$LB = false;
-		}
-		return $LB;
+		$version = $this->getIpVersion( $IP );
+		return ( $version === 4 && $this->checkIp4( $IP, '127.0.0.0/8' ) )
+			   || ( $version === 6 && self::IpIn( $IP, [ '::1' ] ) );
 	}
 
 	public function isLoopback() :bool {
@@ -266,7 +314,7 @@ class IpUtils {
 	}
 
 	public function isSupportedIpv6() :bool {
-		return ( extension_loaded( 'sockets' ) && defined( 'AF_INET6' ) ) || @inet_pton( '::1' );
+		return self::CanPackIpv6();
 	}
 
 	/**

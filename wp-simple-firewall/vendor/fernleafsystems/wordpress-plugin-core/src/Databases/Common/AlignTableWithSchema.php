@@ -12,7 +12,7 @@ class AlignTableWithSchema {
 	private $schema;
 
 	/**
-	 * @var string[]
+	 * @var string[]|null
 	 */
 	private $cols = null;
 
@@ -23,9 +23,9 @@ class AlignTableWithSchema {
 	public function isAligned() :bool {
 		$colsActual = $this->getColumnsActual();
 		$colsSchema = $this->schema->getColumnNames();
-		\ksort( $colsActual );
-		\ksort( $colsSchema );
-		return \serialize( $colsActual ) === \serialize( $colsSchema );
+		\sort( $colsActual, \SORT_STRING );
+		\sort( $colsSchema, \SORT_STRING );
+		return $colsActual === $colsSchema;
 	}
 
 	public function align() {
@@ -44,6 +44,10 @@ class AlignTableWithSchema {
 		$colsUpdated = false;
 
 		$colsActual = $this->getColumnsActual();
+		// An existing table cannot have zero columns. A failed DESCRIBE gives us no basis for ALTER.
+		if ( empty( $colsActual ) ) {
+			return;
+		}
 		$colsSchema = $this->schema->getColumnNames();
 
 		// Are columns missing?
@@ -65,19 +69,10 @@ class AlignTableWithSchema {
 
 	private function addColumn( string $col ) {
 		$colsSchema = $this->schema->enumerateColumns();
-		if ( \array_key_exists( $col, $colsSchema ) ) {
-
-			if ( \key( $colsSchema ) === $col ) {
-				$position = 'FIRST';
-			}
-			else {
-				// find the correct position to insert the col
-				while ( \key( $colsSchema ) !== $col ) {
-					\next( $colsSchema );
-				}
-				\prev( $colsSchema );
-				$position = 'AFTER '.\key( $colsSchema );
-			}
+		$names = \array_keys( $colsSchema );
+		$index = \array_search( $col, $names, true );
+		if ( $index !== false ) {
+			$position = $index === 0 ? 'FIRST' : 'AFTER '.$names[ $index - 1 ];
 
 			Services::WpDb()->doSql( sprintf( 'ALTER TABLE `%s` ADD COLUMN %s %s %s;',
 				$this->schema->table,
@@ -93,8 +88,8 @@ class AlignTableWithSchema {
 	 */
 	private function getColumnsActual() :array {
 		if ( $this->cols === null ) {
-			$this->cols = Services::WpDb()->getColumnsForTable( $this->schema->table );
+			$this->cols = \array_map( '\strtolower', Services::WpDb()->getColumnsForTable( $this->schema->table ) );
 		}
-		return \is_array( $this->cols ) ? \array_map( '\strtolower', $this->cols ) : [];
+		return $this->cols;
 	}
 }

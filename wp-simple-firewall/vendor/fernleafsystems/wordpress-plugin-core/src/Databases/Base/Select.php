@@ -58,7 +58,9 @@ class Select extends BaseQuery {
 	}
 
 	protected function buildOrderBy() :string {
-		return $this->isCount() ? '' : parent::buildOrderBy();
+		// The default sort column isn't selected or grouped, so MySQL rejects it here under ONLY_FULL_GROUP_BY.
+		$isGrouped = $this->isDistinct() || !empty( $this->groupBy );
+		return $this->isCount() || ( $isGrouped && empty( $this->orderBysRaw ) ) ? '' : parent::buildOrderBy();
 	}
 
 	public function buildQuery() :string {

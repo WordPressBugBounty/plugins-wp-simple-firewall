@@ -22,17 +22,17 @@ abstract class Handler extends DynPropertiesClass {
 	use ExecOnce;
 
 	/**
-	 * @var TableReadyCache
+	 * @var TableReadyCache|null
 	 */
 	private static $ReadyCache;
 
 	/**
-	 * @var bool
+	 * @var bool|null
 	 */
 	private $isReady;
 
 	/**
-	 * @var TableSchema
+	 * @var TableSchema|null
 	 */
 	protected $schema;
 
@@ -52,10 +52,11 @@ abstract class Handler extends DynPropertiesClass {
 	 * @throws \Exception
 	 */
 	protected function run() {
-		$this->tableInit( true );
+		$this->tableInit();
 	}
 
 	/**
+	 * @param bool $mayDeleteIfNotReady Ignored for backwards compatibility. Only tableDelete() may drop a table.
 	 * @throws \Exception
 	 */
 	public function tableInit( bool $mayDeleteIfNotReady = false ) {
@@ -67,15 +68,9 @@ abstract class Handler extends DynPropertiesClass {
 		if ( !$ready ) {
 			$aligner = new AlignTableWithSchema( $schema );
 			$aligner->align();
-			if ( $this->tableExists() && $aligner->isAligned() ) {
-				$ready = true;
-				static::GetTableReadyCache()->setReady( $schema );
-			}
-
-			if ( !$ready && $mayDeleteIfNotReady ) {
-				$this->tableDelete();
-				$this->tableInit();
-			}
+			// A failed change or verification must leave the table intact for a later retry.
+			$ready = $this->tableExists() && $aligner->isAligned();
+			static::GetTableReadyCache()->setReady( $schema, $ready );
 		}
 
 		$this->isReady = $ready;

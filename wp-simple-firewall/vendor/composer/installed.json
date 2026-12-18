@@ -25,6 +25,7 @@
                 "vimeo/psalm": "4.9.2"
             },
             "time": "2021-08-15T20:50:18+00:00",
+            "published-time": "2021-08-15T20:52:20+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -90,6 +91,7 @@
                 "phpunit/phpunit": "^10.3"
             },
             "time": "2026-09-06T14:11:23+00:00",
+            "published-time": "2026-09-06T14:14:43+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -159,6 +161,7 @@
                 "phpunit/phpunit": "^8.5.13 || ^9.5"
             },
             "time": "2026-07-11T19:29:43+00:00",
+            "published-time": "2026-07-11T19:32:52+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -217,6 +220,7 @@
                 "phpunit/phpunit": "~4.0"
             },
             "time": "2017-11-09T22:25:19+00:00",
+            "published-time": "2017-11-13T11:45:11+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -246,25 +250,25 @@
         },
         {
             "name": "fernleafsystems/utilities",
-            "version": "1.5.2",
-            "version_normalized": "1.5.2.0",
+            "version": "1.5.3",
+            "version_normalized": "1.5.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/FernleafSystems/Utilities.git",
-                "reference": "56e70aacf0341d7f1a72dbd92333e11dbf6b2b5c"
+                "reference": "c704f74bb1318da7227889dc5636bd328490e853"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/FernleafSystems/Utilities/zipball/56e70aacf0341d7f1a72dbd92333e11dbf6b2b5c",
-                "reference": "56e70aacf0341d7f1a72dbd92333e11dbf6b2b5c",
+                "url": "https://api.github.com/repos/FernleafSystems/Utilities/zipball/c704f74bb1318da7227889dc5636bd328490e853",
+                "reference": "c704f74bb1318da7227889dc5636bd328490e853",
                 "shasum": ""
             },
             "require": {
                 "elliotchance/iterator": "^1.1.0",
-                "nesbot/carbon": "^1.0||^2.0||^3.11",
                 "php": ">=7.0"
             },
-            "time": "2026-01-16T15:09:42+00:00",
+            "time": "2026-12-16T13:22:37+00:00",
+            "published-time": "2026-12-16T13:22:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -283,32 +287,33 @@
             "description": "Collection of simple utilities and traits",
             "support": {
                 "issues": "https://github.com/FernleafSystems/Utilities/issues",
-                "source": "https://github.com/FernleafSystems/Utilities/tree/1.5.2"
+                "source": "https://github.com/FernleafSystems/Utilities/tree/1.5.3"
             },
             "install-path": "../fernleafsystems/utilities"
         },
         {
             "name": "fernleafsystems/wordpress-plugin-core",
-            "version": "2.4.12",
-            "version_normalized": "2.4.12.0",
+            "version": "2.4.15",
+            "version_normalized": "2.4.15.0",
             "source": {
                 "type": "git",
                 "url": "https://gitlab.com/fernleafsystems/wordpress/wordpress-plugin-core.git",
-                "reference": "381886804b93133303cfbd2a4ef01d36350d6e87"
+                "reference": "30824c95b6285622e3e03f2fb316dd27ade30777"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/fernleafsystems%2Fwordpress%2Fwordpress-plugin-core/repository/archive.zip?sha=381886804b93133303cfbd2a4ef01d36350d6e87",
-                "reference": "381886804b93133303cfbd2a4ef01d36350d6e87",
+                "url": "https://gitlab.com/api/v4/projects/fernleafsystems%2Fwordpress%2Fwordpress-plugin-core/repository/archive.zip?sha=30824c95b6285622e3e03f2fb316dd27ade30777",
+                "reference": "30824c95b6285622e3e03f2fb316dd27ade30777",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "fernleafsystems/wordpress-services": "^3.1",
+                "fernleafsystems/wordpress-services": "^3.18",
                 "nullpunkt/lz-string-php": "^1.3",
                 "php": ">=7.2"
             },
-            "time": "2026-05-08T08:09:09+00:00",
+            "time": "2026-12-17T13:18:23+00:00",
+            "published-time": "2026-12-17T13:18:46+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -329,23 +334,23 @@
             "description": "AptoWeb Plugin Core",
             "support": {
                 "issues": "https://gitlab.com/fernleafsystems/wordpress/wordpress-plugin-core/-/issues",
-                "source": "https://gitlab.com/fernleafsystems/wordpress/wordpress-plugin-core/-/tree/2.4.12"
+                "source": "https://gitlab.com/fernleafsystems/wordpress/wordpress-plugin-core/-/tree/2.4.15"
             },
             "install-path": "../fernleafsystems/wordpress-plugin-core"
         },
         {
             "name": "fernleafsystems/wordpress-services",
-            "version": "3.17.3",
-            "version_normalized": "3.17.3.0",
+            "version": "3.18.0",
+            "version_normalized": "3.18.0.0",
             "source": {
                 "type": "git",
                 "url": "https://gitlab.com/fernleafsystems/wordpress/wordpress-services.git",
-                "reference": "3c1619137567cfec2eb452675f716875607364a4"
+                "reference": "467ff0e42a8a2b566a2d21922e1f482ced4e33a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://gitlab.com/api/v4/projects/fernleafsystems%2Fwordpress%2Fwordpress-services/repository/archive.zip?sha=3c1619137567cfec2eb452675f716875607364a4",
-                "reference": "3c1619137567cfec2eb452675f716875607364a4",
+                "url": "https://gitlab.com/api/v4/projects/fernleafsystems%2Fwordpress%2Fwordpress-services/repository/archive.zip?sha=467ff0e42a8a2b566a2d21922e1f482ced4e33a0",
+                "reference": "467ff0e42a8a2b566a2d21922e1f482ced4e33a0",
                 "shasum": ""
             },
             "require": {
@@ -364,7 +369,8 @@
             "require-dev": {
                 "phpunit/phpunit": "^9.6"
             },
-            "time": "2026-11-03T14:50:12+00:00",
+            "time": "2026-12-16T13:22:20+00:00",
+            "published-time": "2026-12-16T13:22:34+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -385,7 +391,7 @@
             "description": "Base WordPress Services provider for all AptoWeb WordPress plugins",
             "support": {
                 "issues": "https://gitlab.com/fernleafsystems/wordpress/wordpress-services/-/issues",
-                "source": "https://gitlab.com/fernleafsystems/wordpress/wordpress-services/-/tree/3.17.3"
+                "source": "https://gitlab.com/fernleafsystems/wordpress/wordpress-services/-/tree/3.18.0"
             },
             "install-path": "../fernleafsystems/wordpress-services"
         },
@@ -426,6 +432,7 @@
                 "yoast/phpunit-polyfills": "^4.0"
             },
             "time": "2026-10-26T12:28:44+00:00",
+            "published-time": "2026-10-26T12:29:13+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -510,6 +517,7 @@
                 "squizlabs/php_codesniffer": "3.*"
             },
             "time": "2023-07-06T10:12:42+00:00",
+            "published-time": "2023-07-06T10:12:53+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -561,6 +569,7 @@
                 "phpunit/phpunit": "^4.8 || ^5.7 || ^6.5 || ^7.5 || ^8.5 || ^9.5"
             },
             "time": "2026-11-27T15:38:43+00:00",
+            "published-time": "2026-11-27T15:40:46+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -653,6 +662,7 @@
                 "squizlabs/php_codesniffer": "^3.4"
             },
             "time": "2025-01-08T20:10:23+00:00",
+            "published-time": "2025-02-11T16:58:02+00:00",
             "bin": [
                 "bin/carbon"
             ],
@@ -745,6 +755,7 @@
                 "phpunit/phpunit": "~9.5"
             },
             "time": "2021-06-17T07:52:00+00:00",
+            "published-time": "2021-06-18T03:42:00+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -798,6 +809,7 @@
                 "ext-libsodium": "Provides a modern crypto API that can be used to generate random bytes."
             },
             "time": "2020-10-15T08:29:30+00:00",
+            "published-time": "2020-10-15T08:34:16+00:00",
             "type": "library",
             "installation-source": "dist",
             "notification-url": "https://packagist.org/downloads/",
@@ -848,6 +860,7 @@
                 "phpunit/phpunit": "*"
             },
             "time": "2026-02-26T08:23:44+00:00",
+            "published-time": "2026-02-26T08:24:54+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -900,6 +913,7 @@
                 "php": ">=5.3.0"
             },
             "time": "2016-08-06T20:24:11+00:00",
+            "published-time": "2016-08-06T23:00:13+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -952,6 +966,7 @@
                 "php": "^7.0 || ^8.0"
             },
             "time": "2022-11-25T14:36:26+00:00",
+            "published-time": "2022-11-25T14:59:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -986,24 +1001,30 @@
         },
         {
             "name": "psr/container",
-            "version": "1.1.2",
-            "version_normalized": "1.1.2.0",
+            "version": "2.0.2",
+            "version_normalized": "2.0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-fig/container.git",
-                "reference": "513e0666f7216c7459170d56df27dfcefe1689ea"
+                "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-fig/container/zipball/513e0666f7216c7459170d56df27dfcefe1689ea",
-                "reference": "513e0666f7216c7459170d56df27dfcefe1689ea",
+                "url": "https://api.github.com/repos/php-fig/container/zipball/c71ecc56dfe541dbd90c5360474fbc405f8d5963",
+                "reference": "c71ecc56dfe541dbd90c5360474fbc405f8d5963",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4.0"
             },
-            "time": "2021-11-05T16:50:12+00:00",
+            "time": "2021-11-05T16:47:00+00:00",
+            "published-time": "2021-11-05T16:53:27+00:00",
             "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.0.x-dev"
+                }
+            },
             "installation-source": "dist",
             "autoload": {
                 "psr-4": {
@@ -1031,7 +1052,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-fig/container/issues",
-                "source": "https://github.com/php-fig/container/tree/1.1.2"
+                "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
             "install-path": "../psr/container"
         },
@@ -1055,6 +1076,7 @@
                 "psr/http-message": "^1.0 || ^2.0"
             },
             "time": "2023-09-23T14:17:50+00:00",
+            "published-time": "2023-09-23T14:18:12+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1110,6 +1132,7 @@
                 "psr/http-message": "^1.0 || ^2.0"
             },
             "time": "2024-04-15T12:06:14+00:00",
+            "published-time": "2024-05-10T07:32:19+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1167,6 +1190,7 @@
                 "php": "^7.2 || ^8.0"
             },
             "time": "2023-04-04T09:50:52+00:00",
+            "published-time": "2023-04-04T09:52:19+00:00",
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -1246,6 +1270,7 @@
                 "vimeo/psalm": "^5.4"
             },
             "time": "2022-12-27T19:12:24+00:00",
+            "published-time": "2022-12-27T19:16:58+00:00",
             "type": "library",
             "extra": {
                 "captainhook": {
@@ -1354,6 +1379,7 @@
                 "ramsey/uuid-doctrine": "Allows the use of Ramsey\\Uuid\\Uuid as Doctrine field type."
             },
             "time": "2021-09-25T23:10:38+00:00",
+            "published-time": "2021-09-26T22:04:03+00:00",
             "type": "library",
             "extra": {
                 "captainhook": {
@@ -1423,6 +1449,7 @@
                 "soundasleep/component-tests": "dev-master"
             },
             "time": "2017-04-19T22:01:50+00:00",
+            "published-time": "2017-04-19T22:02:51+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1475,6 +1502,7 @@
                 "php": ">=7.1"
             },
             "time": "2024-09-25T14:11:13+00:00",
+            "published-time": "2024-11-27T12:25:26+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1551,6 +1579,7 @@
                 "ext-ctype": "For best performance"
             },
             "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:50+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1637,6 +1666,7 @@
                 "ext-iconv": "For best performance"
             },
             "time": "2026-09-29T06:25:14+00:00",
+            "published-time": "2026-09-30T10:23:39+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1701,17 +1731,17 @@
         },
         {
             "name": "symfony/polyfill-mbstring",
-            "version": "v1.43.3",
-            "version_normalized": "1.43.3.0",
+            "version": "v1.44.1",
+            "version_normalized": "1.44.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-mbstring.git",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a"
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/122889ed24dc000165bcbfd77ec412f15cbdfc6a",
-                "reference": "122889ed24dc000165bcbfd77ec412f15cbdfc6a",
+                "url": "https://api.github.com/repos/symfony/polyfill-mbstring/zipball/405fab322b57b5de45db8af1b1ef00d2190c8637",
+                "reference": "405fab322b57b5de45db8af1b1ef00d2190c8637",
                 "shasum": ""
             },
             "require": {
@@ -1724,7 +1754,8 @@
             "suggest": {
                 "ext-mbstring": "For best performance"
             },
-            "time": "2026-10-28T09:35:49+00:00",
+            "time": "2026-12-05T12:29:41+00:00",
+            "published-time": "2026-12-05T15:40:28+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1765,7 +1796,7 @@
                 "shim"
             ],
             "support": {
-                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.43.3"
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.44.1"
             },
             "funding": [
                 {
@@ -1806,6 +1837,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:35+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1893,6 +1925,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-05-26T12:45:58+00:00",
+            "published-time": "2026-05-26T13:40:34+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -1982,6 +2015,7 @@
                 "ext-uuid": "For best performance"
             },
             "time": "2026-04-10T16:19:22+00:00",
+            "published-time": "2026-04-26T14:44:46+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -2095,6 +2129,7 @@
                 "symfony/yaml": ""
             },
             "time": "2024-09-25T14:11:13+00:00",
+            "published-time": "2024-10-27T12:58:39+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -2165,6 +2200,7 @@
                 "symfony/translation-implementation": ""
             },
             "time": "2024-09-25T14:11:13+00:00",
+            "published-time": "2024-11-27T12:25:28+00:00",
             "type": "library",
             "extra": {
                 "thanks": {

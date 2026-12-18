@@ -89,7 +89,7 @@ abstract class BackgroundProcess extends \FernleafSystems\Wordpress\Services\TP\
 
 			if ( !wp_next_scheduled( $this->expired_cron_hook_identifier ) ) {
 				wp_schedule_single_event(
-					Services::Request()->carbon()->addSeconds( $nExpiration )->timestamp,
+					Services::Request()->ts() + $nExpiration,
 					$this->expired_cron_hook_identifier
 				);
 			}
